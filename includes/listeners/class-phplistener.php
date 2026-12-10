@@ -35,6 +35,7 @@ class PhpListener extends AbstractListener {
 	 * @since  1.0.0
 	 * @var array $error_level_map List of mappings.
 	 */
+
 	private $error_level_map = [
 		E_ERROR             => Logger::EMERGENCY,
 		E_PARSE             => Logger::EMERGENCY,
@@ -48,7 +49,7 @@ class PhpListener extends AbstractListener {
 		E_USER_WARNING      => Logger::WARNING,
 		E_NOTICE            => Logger::NOTICE,
 		E_USER_NOTICE       => Logger::DEBUG,
-		E_STRICT            => Logger::DEBUG,
+		2048                => Logger::DEBUG,  // E_STRICT
 		E_DEPRECATED        => Logger::INFO,
 		E_USER_DEPRECATED   => Logger::DEBUG,
 	];
@@ -395,7 +396,7 @@ class PhpListener extends AbstractListener {
 				return 'E_USER_WARNING';
 			case E_USER_NOTICE:
 				return 'E_USER_NOTICE';
-			case E_STRICT:
+			case 2048:
 				return 'E_STRICT';
 			case E_RECOVERABLE_ERROR:
 				return 'E_RECOVERABLE_ERROR';

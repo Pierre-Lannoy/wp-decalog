@@ -3,6 +3,12 @@ All notable changes to **DecaLog** are documented in this *changelog*.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and **DecaLog** adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.8.1] - 2026-12-10
+
+### Fixed
+- [WP-CLI] Compatibility issue with wp-cli v3.
+- PHP deprecated warnings when PHP listener is in use.
+
 ## [4.8.0] - 2026-11-24
 
 ### Added

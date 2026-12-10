@@ -55,7 +55,7 @@ class Decalog_Error_Handler extends \WP_Fatal_Error_Handler {
 		E_USER_WARNING      => 300,
 		E_NOTICE            => 250,
 		E_USER_NOTICE       => 100,
-		E_STRICT            => 100,
+		2048                => 100,  // E_STRICT
 		E_DEPRECATED        => 200,
 		E_USER_DEPRECATED   => 100,
 	];
@@ -79,7 +79,7 @@ class Decalog_Error_Handler extends \WP_Fatal_Error_Handler {
 		E_USER_WARNING      => 'E_USER_WARNING',
 		E_NOTICE            => 'E_NOTICE',
 		E_USER_NOTICE       => 'E_USER_NOTICE',
-		E_STRICT            => 'E_STRICT',
+		2048                => 'E_STRICT',  // E_STRICT
 		E_DEPRECATED        => 'E_DEPRECATED',
 		E_USER_DEPRECATED   => 'E_USER_DEPRECATED',
 	];
