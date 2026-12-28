@@ -182,6 +182,7 @@ abstract class AbstractDBStorage extends AbstractStorage {
 	 * @since 1.0.0
 	 */
 	private function get_where_clause( $filters ) {
+		global $wpdb;
 		$result = '';
 		$w      = [];
 		foreach ( $filters as $key => $filter ) {
@@ -195,7 +196,7 @@ abstract class AbstractDBStorage extends AbstractStorage {
 					}
 					$w[] = $key . ' IN (' . implode( ',', $l ) . ')';
 				} else {
-					$w[] = $key . '="' . $filter . '"';
+					$w[] = $wpdb->prepare( '%s = %s', $key, $filter );
 				}
 			}
 		}

@@ -170,7 +170,7 @@ class Events extends \WP_List_Table {
 	 * @since   1.0.0
 	 */
 	protected function column_default( $item, $column_name ) {
-		return $item[ $column_name ];
+		return esc_html( $item[ $column_name ] );
 	}
 
 	/**
@@ -187,7 +187,7 @@ class Events extends \WP_List_Table {
 		$args['eventid'] = $item['id'];
 		$url             = add_query_arg( $args, admin_url( 'admin.php' ) );
 		$icon            = '<img style="width:18px;float:left;padding-right:6px;" src="' . EventTypes::$icons[ $item['level'] ] . '" />';
-		$name            = '<a href="' . $url . '">' . ChannelTypes::$channel_names[ strtoupper( $item['channel'] ) ] . '</a>' . $this->get_filter( 'channel', $item['channel'] ) . $this->get_actions( 'event', $item ) . '&nbsp;<span style="color:silver">#' . $item['id'] . '</span>';
+		$name            = '<a href="' . $url . '">' . ChannelTypes::$channel_names[ strtoupper( $item['channel'] ) ] . '</a>' . $this->get_filter( 'channel', $item['channel'] ) . $this->get_actions( 'event', $item ) . '&nbsp;<span style="color:silver">#' . esc_html( $item['id'] ) . '</span>';
 		/* translators: as in the sentence "Error code 501" or "Alert code 0" */
 		$code   = '<br /><span style="color:silver">' . sprintf( decalog_esc_html__( '%1$s code %2$s', 'decalog' ), ucfirst( $item['level'] ), $item['code'] ) . '</span>';
 		$result = $icon . $name . $code;
@@ -203,7 +203,7 @@ class Events extends \WP_List_Table {
 	 */
 	protected function column_component( $item ) {
 		$icon   = '<img style="width:28px;float:left;padding-top:6px;padding-right:6px;" src="' . SDK::get_icon( $item['component'] ) . '" />';
-		$name   = $item['component'] . $this->get_filter( 'component', $item['component'] ) . $this->get_actions( 'source', $item ) . ' <span style="color:silver">' . $item['version'] . '</span>';
+		$name   = esc_html( $item['component'] ) . $this->get_filter( 'component', $item['component'] ) . $this->get_actions( 'source', $item ) . ' <span style="color:silver">' . $item['version'] . '</span>';
 		$result = $icon . $name . '<br /><span style="color:silver">' . ClassTypes::$class_names[ $item['class'] ] . $this->get_filter( 'class', $item['class'], true ) . '</span>';
 		return $result;
 	}
@@ -229,7 +229,7 @@ class Events extends \WP_List_Table {
 	 * @since   1.0.0
 	 */
 	protected function column_site( $item ) {
-		$name = $item['site_name'] . $this->get_filter( 'site_id', $item['site_id'] );
+		$name = esc_html( $item['site_name'] ) . $this->get_filter( 'site_id', $item['site_id'] );
 		// phpcs:ignore
 		$result = $name . '<br /><span style="color:silver">' . sprintf(decalog_esc_html__('Site ID %s', 'decalog'), $item['site_id']) . '</span>' . $this->get_actions( 'site', $item );
 		return $result;
@@ -288,7 +288,7 @@ class Events extends \WP_List_Table {
 	 */
 	protected function column_message( $item ) {
 		$cut     = 200;
-		$message = $item['message'];
+		$message = esc_html( $item['message'] );
 		if ( $cut < strlen( $message ) ) {
 			$message = substr( $message, 0, $cut ) . '&nbsp;&nbsp;<em>[…]</em>';
 		}
@@ -370,7 +370,7 @@ class Events extends \WP_List_Table {
 			$this->filters['component'] = $v;
 		}
 		if ( $this->force_siteid ) {
-			$this->filters['site_id'] = $this->force_siteid;
+			$this->filters['site_id'] = absint( $this->force_siteid );
 		}
 	}
 

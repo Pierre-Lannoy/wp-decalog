@@ -3,6 +3,11 @@ All notable changes to **DecaLog** are documented in this *changelog*.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and **DecaLog** adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.8.2] - 2026-12-28
+
+### Fixed
+- [SEC007] SQL Injection vulnerability (thanks to Santh from [Patchstack](https://patchstack.com)).
+
 ## [4.8.1] - 2026-12-10
 
 ### Fixed

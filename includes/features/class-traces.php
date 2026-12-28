@@ -160,7 +160,7 @@ class Traces extends \WP_List_Table {
 	 * @since   3.0.0
 	 */
 	protected function column_default( $item, $column_name ) {
-		return $item[ $column_name ];
+		return esc_html( $item[ $column_name ] );
 	}
 
 	/**
@@ -177,7 +177,7 @@ class Traces extends \WP_List_Table {
 		$args['traceid'] = $item['id'];
 		$url             = add_query_arg( $args, admin_url( 'admin.php' ) );
 		$icon            = '<img style="width:18px;float:left;padding-right:6px;" src="' . Icons::get_base64( 'clock', '#ABCFF9', '#192783' ) . '" />';
-		$name            = '<a href="' . $url . '">' . ChannelTypes::$channel_names[ strtoupper( $item['channel'] ) ] . '</a>' . $this->get_filter( 'channel', $item['channel'] ) . $this->get_actions( 'trace', $item ) . '&nbsp;<span style="color:silver">#' . $item['id'] . '</span>';
+		$name            = '<a href="' . $url . '">' . ChannelTypes::$channel_names[ strtoupper( $item['channel'] ) ] . '</a>' . $this->get_filter( 'channel', $item['channel'] ) . $this->get_actions( 'trace', $item ) . '&nbsp;<span style="color:silver">#' . esc_html( $item['id'] ) . '</span>';
 		/* translators: as in the sentence "TraceID xxxx" */
 		$code   = '<br /><span style="color:silver">' . sprintf( decalog_esc_html__( 'TraceID %s', 'decalog' ), $item['trace_id'] ) . '</span>';
 		$result = $icon . $name . $code;
@@ -218,7 +218,7 @@ class Traces extends \WP_List_Table {
 	 * @since   3.0.0
 	 */
 	protected function column_site( $item ) {
-		$name = $item['site_name'] . $this->get_filter( 'site_id', $item['site_id'] ) . $this->get_actions( 'site', $item );
+		$name = esc_html( $item['site_name'] ) . $this->get_filter( 'site_id', $item['site_id'] ) . $this->get_actions( 'site', $item );
 		// phpcs:ignore
 		$result = $name . '<br /><span style="color:silver">' . sprintf(decalog_esc_html__('Site ID %s', 'decalog'), $item['site_id'] ) . '</span>';
 		return $result;
@@ -320,7 +320,7 @@ class Traces extends \WP_List_Table {
 			}
 		}
 		if ( $this->force_siteid ) {
-			$this->filters['site_id'] = $this->force_siteid;
+			$this->filters['site_id'] = absint( $this->force_siteid );
 		}
 	}
 

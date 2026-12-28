@@ -91,7 +91,9 @@ class DatadogHandler extends AbstractBufferedHTTPHandler {
 			$messages[] = $this->getFormatter()->format( $record );
 		}
 		if ( ! empty( $messages ) ) {
+			//file_put_contents('/volume1/Websites/Development/poo.dev.lannoy.fr/wp-content/uploads/test.json', print_r( $messages, true ));
 			$messages = '[' . implode( ',', $messages ) . ']';
+
 			$this->write( [ $messages ] );
 		}
 	}

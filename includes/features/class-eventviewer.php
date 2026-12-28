@@ -475,7 +475,7 @@ class EventViewer {
 		$content = '<span style="width:100%;cursor: default;">' . $this->get_icon( 'tag' ) . $this->event['code'] . '</span>';
 		$error   = $this->get_section( $content );
 		// Event message.
-		$content = '<span style="width:100%;cursor: default;word-break: break-all;">' . $this->get_icon( 'message-square' ) . $this->event['message'] . '</span>';
+		$content = '<span style="width:100%;cursor: default;word-break: break-all;">' . $this->get_icon( 'message-square' ) . esc_html( $this->event['message'] ) . '</span>';
 		$message = $this->get_section( $content );
 
 		$this->output_activity_block( $error . $message, 'content' );
